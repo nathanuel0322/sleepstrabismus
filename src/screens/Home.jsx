@@ -4,72 +4,113 @@ import { useEffect, useState } from "react";
 import Switch from '@mui/material/Switch';
 import Tour from "reactour";
 import { Link, Navigate } from "react-router-dom";
+import useMightyMouse from "react-hook-mighty-mouse";
 
 export default function Home() {
-    const [strabtype, setStrabtype] = useState("Exotropic");
-    const [eye, setEye] = useState("right");
-    const [isTourOpen, setIsTourOpen] = useState(true);
+  const [strabtype, setStrabtype] = useState("");
+  const [eye, setEye] = useState("");
+  const [isTourOpen, setIsTourOpen] = useState(true);
+  const [currentpage, setCurrentPage] = useState(0);
+  const [tiredness, setTiredness] = useState(0);
+  const [tourDone, setTourDone] = useState(false);
 
-    const { left, right, top, bottom } = useSpring({
-        from: { left: 0, right: 0, top: 0, bottom: 0  },
-        to: {
-            // left: eye === "left" && (strabtype === "Exotropic" ? -30 : 30),
-            left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 : (eye === 'left' && (strabtype === "Exotropic" ? -30 : 30)),
-            right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 : (eye === 'right' && (strabtype === "Exotropic" ? 30 : -30)),
-            top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : strabtype === "Hypertropic" ? -30 : 30,
-            bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : strabtype === "Hypertropic" ? -30 : 30
-            // right: eye === "right" && (strabtype === "Exotropic" ? 30 : -30),
-            // top: strabtype === "Hypertropic" ? -30 : 0,
-            // bottom: eye === "bottom" && (strabtype === "Hypertropic" ? 30 : -30)
-        },
-        config: { duration: 2000 }
-    });
+  const { left, right, top, bottom } = useSpring({
+    from: { left: 0, right: 0, top: 0, bottom: 0  },
+    to: {
+      // left: eye === "left" && (strabtype === "Exotropic" ? -30 : 30),
+      left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+        (eye === 'left' && (strabtype === "Exotropic" ? -30 : strabtype === 'Esotropic' ? 30 : 0)),
+      right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+        (eye === 'right' && (strabtype === "Exotropic" ? 30 : strabtype === "Esotropic" ? -30 : 0)),
+      top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+        eye === "left" && (strabtype === "Hypertropic" ? -30 : strabtype === 'Hypotropic' ? 30 : 0),
+      bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : 
+        eye === "right" && (strabtype === "Hypertropic" ? -30 : strabtype === 'Hypotropic' ? 30 : 0)
+      // right: eye === "right" && (strabtype === "Exotropic" ? 30 : -30),
+      // top: strabtype === "Hypertropic" ? -30 : 0,
+      // bottom: eye === "bottom" && (strabtype === "Hypertropic" ? 30 : -30)
+    },
+    config: { duration: 2000 }
+  });
 
-    const { eyelid } = useSpring({
-        from: { eyelid: 100 },
-        to: { eyelid: strabtype === "Hypertropic" ? 75 : 100 },
-        config: { duration: 2000 }
-    });
+  const { eyelid } = useSpring({
+      from: { eyelid: 100 },
+      to: { eyelid: strabtype === "Hypertropic" ? 75 : 100 },
+      config: { duration: 2000 }
+  });
 
-    useEffect(() => {
-        console.log("Strabismus type: ", strabtype);
-    }, [strabtype]);
+  useEffect(() => {
+      console.log("Strabismus type: ", strabtype);
+  }, [strabtype]);
     
-    useEffect(() => {
-        console.log("Eye: ", eye);
-        if (eye === "left") {
-            right.set(0);
-            bottom.set(0);
-        } else if (eye === "right") {
-            left.set(0);
-            console.log("setting top of left eye to 0")
-            top.set(0);
-        }
-    }, [eye, left, right, top, bottom, strabtype]);
+  useEffect(() => {
+    console.log("Eye: ", eye);
+    if (eye === "left") {
+      right.set(0);
+      bottom.set(0);
+    } else if (eye === "right") {
+      left.set(0);
+      top.set(0);
+    } else {
+      left.set(0);
+      right.set(0);
+      top.set(0);
+      bottom.set(0);
+      setStrabtype("");
+    }
+  }, [eye, left, right, top, bottom, strabtype]);
+
+  const { selectedElement: lefteye } = useMightyMouse(true, "left-eye", { x: 45, y: 45 });
+
+  const { selectedElement: righteye } = useMightyMouse(true, "right-eye", { x: 45, y: 45 });
+  
+  const angleLeftEye = lefteye.position.angle;
+  const angleRightEye = righteye.position.angle;
+    
+  const styleLeftEye = {
+    transform: `rotate(${-angleLeftEye}deg)`,
+    transition: `all ${tiredness}s ease`
+  };
+  const styleRightEye = {
+    transform: `rotate(${-angleRightEye}deg)`,
+    transition: `all ${tiredness}s ease`
+  };
+
+  useEffect(() => {
+    // if tourdone, do not show the tour
+    console.log("Tour done: ", tourDone);
+    if (tourDone) {
+      setIsTourOpen(false);
+    }
+  }, []);
 
     return (
         <div className="eyes-follow-tired min-h-screen">
-          <Glitch style={{ marginTop: '-75vh', position: 'absolute', width: '100vw', textAlign: 'center' }}
+          <Glitch className="z-[2]" style={{ marginTop: '-82vh', position: 'absolute', width: '60vw', textAlign: 'center' }}
             data-glitch="Sleep on Strabismus">Sleep on Strabismus</Glitch>
           <div className="container">
-            <animated.div className="eyelid" style={{ height: eyelid.to(x => `${x}px`) }} />
+            <animated.div className="eyelid !z-[1]" style={{ height: eyelid.to(x => `${x}px`) }} />
             <div className="eyes">
-              <div id="left-eye" className="eye flex flex-row justify-center items-center"
-              // style={styleLeftEye}
+              <div id="left-eye" className={`eye flex flex-row justify-center items-center ${eye === "" ? "rotatingeyes" : ""}`}
+                style={eye === "" ? styleLeftEye : {}}
               >
                 {/* <div className="pupil" /> */}
                 {/* <animated.div className="rounded-[50%] bg-[#382e25] h-5 w-5 relative" style={{left: `${pupilPosition.left}px`}} /> */}
-                <animated.div className="rounded-[50%] bg-[#382e25] h-5 w-5 relative" style={{ left: left.to(x => `${x}px`), top: top.to(x => `${x}px`) }} />
+                <animated.div className={`pupil rounded-[50%] bg-[#382e25] h-5 w-5 ${eye === "" ? 'absolute' : 'relative'}`} style={eye === "" ? { } :
+                  { left: left.to(x => `${x}px`), top: top.to(x => `${x}px`) }}
+                />
               </div>
-              <div id="right-eye" className="eye flex flex-row justify-center items-center" 
-              // style={styleRightEye}
+              <div id="right-eye" className={`eye flex flex-row justify-center items-center ${eye === "" ? "rotatingeyes" : ""}`}
+                style={eye === "" ? styleRightEye : {}}
               >
                 {/* <animated.div className="rounded-[50%] bg-[#382e25] h-5 w-5 relative" style={{left: `${pupilPosition.right}px`}} /> */}
-                <animated.div className="rounded-[50%] bg-[#382e25] h-5 w-5 relative" style={{ left: right.to(x => `${x}px`), top: bottom.to(x => `${x}px`) }} />
+                <animated.div className={`pupil rounded-[50%] bg-[#382e25] h-5 w-5 ${eye === "" ? 'absolute' : 'relative'}`} style={eye === "" ? { } :
+                  { left: right.to(x => `${x}px`), top: bottom.to(x => `${x}px`) }}
+                />
               </div>
             </div>
           </div>
-          {/* <div className="tiredness">
+          <div className="tiredness !mt-[10vh]">
             <div className="header">Tiredness: {(tiredness * 50).toFixed(0)}%</div>
             <input
               type="range"
@@ -79,8 +120,9 @@ export default function Home() {
               value={tiredness}
               onChange={ev => setTiredness(parseFloat(ev.target.value))}
             />
-          </div> */}
-          <div id="switches" className="mt-[10vh]">
+          </div>
+          <div id="switches" className="mt-[2vh]">
+            <p className="text-xl underline">Type</p>
             <div id="straboptions" className="flex flex-row gap-4 items-center text-lg">
                 {/* <p>Exotropic</p>
                 <Switch defaultChecked onChange={() => setStrabtype(strabtype === "exotropic" ? "esotropic" : "exotropic")} />
@@ -97,15 +139,35 @@ export default function Home() {
                     onClick={() => setStrabtype("Hypotropic")} className="text-lg underline">Hypotropic
                 </button>
             </div>
-            <div className="flex flex-row gap-4 items-center text-lg">
-                <p>Left Eye</p>
-                <Switch defaultChecked onChange={() => setEye(eye === "left" ? "right" : "left")} />
-                <p>Right Eye</p>
+            <p className="text-xl underline">Affected Eye</p>
+            <div id="eyeoptions" className="flex flex-row gap-4 items-center text-lg">
+              {/* <p>Left Eye</p>
+              <Switch defaultChecked onChange={() => setEye(eye === "left" ? "right" : "left")} />
+              <p>Right Eye</p> */}
+                  {/* <p>Exotropic</p>
+                  <Switch defaultChecked onChange={() => setStrabtype(strabtype === "exotropic" ? "esotropic" : "exotropic")} />
+                  <p>Esotropic</p> */}
+                  {/* add 4 different clickable buttons that switches the kind of strabismus */}
+                <button style={{ backgroundColor: eye === 'left' ? 'green' : 'slategray' }}
+                  onClick={() => setEye("left")} className="text-lg underline">Left Eye
+                </button>
+                <button style={{ backgroundColor: eye === '' ? 'green' : 'slategray' }}
+                  onClick={() => setEye("")} className="text-lg underline"
+                >
+                  None
+                </button>
+                <button style={{ backgroundColor: eye === 'right' ? 'green' : 'slategray' }}
+                    onClick={() => setEye("right")} className="text-lg underline">Right Eye
+                </button>
             </div>
           </div>
           <button className="text-lg underline mt-[5vh]" onClick={() => setIsTourOpen(true)}>Click here to take the tour again</button>
-          <Link to="/learnmore" id="learnmorebutton" className="text-lg underline">Learn more about Strabismus</Link>
-          <Link to="/learnmore" id="learnmorebutton" className="text-lg underline">Learn more about Strabismus</Link>
+          <Link to="/learnmore" id="learnmorebutton"
+            className="absolute top-[9vh] right-[1vw] text-white bg-black p-2 rounded-lg z-[3]"
+          >
+            Learn more about Strabismus
+          </Link>
+          <Link to="/improvements" className="absolute top-[9vh] right-[1vw] text-white bg-black p-2 rounded-lg z-[3]">How can Sleep help?</Link>
           <Tour
             steps={[
               {
@@ -130,11 +192,16 @@ export default function Home() {
                 content: 
                   <div>
                     <h1 className="text-lg">What exactly does that mean?</h1>
-                    <p className="mt-[2vh]">There are several forms of strabismus, including <span className=" font-bold underline text-[darkblue]">esotropia</span> (eye points <span className=" font-semibold underline">inward</span>),&nbsp; 
-                      <span className=" font-bold underline text-[darkblue]">exotropia</span> (eye points <span className=" font-semibold underline">outward</span>),&nbsp; 
-                      <span className=" font-bold underline text-[darkblue]">hypertropia</span> (eye points <span className=" font-semibold underline">upward</span>), and <span className=" font-bold underline text-[darkblue]">hypotropia</span>&nbsp;(eye points <span className=" font-semibold underline">downward</span>).
-                    </p>
-                    <img src="https://my.clevelandclinic.org/-/scassets/images/org/health/articles/strabismus-eye-misalignment" alt="Strabismus types" />
+                    <div className="flex flex-row items-center justify-center gap-[2vh]">
+                      <p className="mt-[2vh]">There are several forms of strabismus, including <span className=" font-bold underline text-[darkblue]">esotropia</span> (eye points <span className=" font-semibold underline">inward</span>),&nbsp; 
+                        <span className=" font-bold underline text-[darkblue]">exotropia</span> (eye points <span className=" font-semibold underline">outward</span>),&nbsp; 
+                        <span className=" font-bold underline text-[darkblue]">hypertropia</span> (eye points <span className=" font-semibold underline">upward</span>), and <span className=" font-bold underline text-[darkblue]">hypotropia</span>&nbsp;(eye points <span className=" font-semibold underline">downward</span>).
+                      </p>
+                      <img src="https://my.clevelandclinic.org/-/scassets/images/org/health/articles/strabismus-eye-misalignment"
+                        alt="Strabismus types"
+                        className="w-3/5"  
+                      />
+                    </div>
                   </div>,
                   position: "center"
               },
@@ -172,8 +239,8 @@ export default function Home() {
                 content: 
                     <div className="flex flex-col">
                         <p>
-                            These are the strabismus type and eye selection switches. <br /> <br /> 
-                            Now play around with them and see how they affect the eyes!
+                          These are the strabismus types and eye selection switches. <br /> <br /> 
+                          Now play around with them and see how they affect the eyes!
                         </p>
                         <button className="text-white bg-green-600 rounded-md mt-[5vh] p-[1vh]" onClick={() => setIsTourOpen(false)}>Play now!</button>
                     </div>,
@@ -186,6 +253,12 @@ export default function Home() {
             accentColor="#5cb7b7"
             onRequestClose={() => setIsTourOpen(false)}
             isOpen={isTourOpen}
+            getCurrentStep={current => {
+              // console.log("Current step: ", current);
+              if (current === 5) {
+                setTourDone(true);
+              }
+            }}
           />
         </div>
     )

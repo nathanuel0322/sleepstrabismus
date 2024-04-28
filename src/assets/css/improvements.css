@@ -1,0 +1,11 @@
+#improvements {
+    margin-left: 10vw;
+    margin-right: 10vw;
+    margin-top: 20vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    color: white;
+    gap: 3vh;
+}

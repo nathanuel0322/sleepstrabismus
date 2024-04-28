@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Glitch from "../Glitch";
 import '../assets/css/learn.css';
 
@@ -38,6 +39,8 @@ export default function LearnMore() {
                     <a href="https://onlinelibrary.wiley.com/doi/10.1111/aos.12776" class="ac-anchor sup-target" target="_blank" data-citationid="203d4414-b944-29ec-8029-1209ccb021db-28" aria-label="1: Dark circles under your eyes" h="ID=SERP,5026.1"><sup class="citation-sup">1</sup></a>
                 </p>
             </div>
+            <Link to="/" className="absolute top-[1.5vh] right-[1vw] text-white bg-black p-2 rounded-lg">Back to Home</Link>
+            <Link to="/improvements" className="absolute top-[9vh] right-[1vw] text-white bg-black p-2 rounded-lg">How can Sleep help?</Link>
         </div>
     );
 }

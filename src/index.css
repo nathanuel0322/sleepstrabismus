@@ -46,16 +46,9 @@ a span:hover {
   border-bottom: 1px solid transparent;
 }
 #learnmorebutton {
-  position: absolute;
   top: 1.5vh;
-  right: 1vw;
-  border-radius: 16px;
-  background-color: dodgerblue;
-  padding: 0.25rem 1rem;
-  color: black;
-  text-decoration: none;
 }
-#straboptions > button {
+#straboptions > button, #eyeoptions > button {
   text-decoration: none;
   border-radius: 8px;
   padding: 0.125rem 0.75rem;
@@ -68,4 +61,8 @@ a span:hover {
 }
 sup {
   color: red;
+}
+.reactour__helper {
+  max-width: none !important;
+  width: 45vw !important;
 }

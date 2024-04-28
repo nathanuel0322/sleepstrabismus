@@ -56,7 +56,6 @@
 }
 
 .eyes-follow-tired .container .eyes .eye .pupil {
-  position: absolute;
   background-color: #382e25;
   border-radius: 50%;
   width: 18px;

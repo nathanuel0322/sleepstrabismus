@@ -34,7 +34,7 @@ export default styled.div`
     clip: rect(0, 900px, 0, 0);
     animation: ${anim} 2s infinite linear alternate-reverse;
     text-align: center;
-    width: 100vw;
+    width: 100%;
   }
   
   &:before {
@@ -49,6 +49,6 @@ export default styled.div`
     clip: rect(0, 900px, 0, 0);
     animation: ${anim2} 3s infinite linear alternate-reverse;
     text-align: center;
-    width: 100vw;
+    width: 100%;
   }
 `;
