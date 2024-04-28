@@ -172,7 +172,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="tiredness !mt-[10vh]">
+          <div id="sleepiness" className="tiredness !mt-[10vh]">
             <div className="header">Sleepiness: {(tiredness * 50).toFixed(0)}%</div>
             <input
               type="range"
@@ -306,7 +306,7 @@ export default function Home() {
                 position: "top"
               },
               {
-                selector: ".sleepiness",
+                selector: "#sleepiness",
                 content: "Use this slider to adjust the sleepiness of the eyes. You'll notice that the more tired someone is, the more the eyes drift apart.",
                 position: "top"
               },
@@ -315,7 +315,7 @@ export default function Home() {
                 content: 
                     <div className="flex flex-col">
                         <p>
-                          These are the strabismus types and eye selection switches. <br /> <br /> 
+                          These are the strabismus types, eyes, and frequency. <br /> <br /> 
                           Now play around with them and see how they affect the eyes!
                         </p>
                         <button className="text-white bg-green-600 rounded-md mt-[5vh] p-[1vh]" onClick={() => setIsTourOpen(false)}>Play now!</button>
