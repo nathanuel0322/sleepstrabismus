@@ -135,7 +135,8 @@ export default function Home() {
                       <span className=" font-bold underline text-[darkblue]">hypertropia</span> (eye points <span className=" font-semibold underline">upward</span>), and <span className=" font-bold underline text-[darkblue]">hypotropia</span>&nbsp;(eye points <span className=" font-semibold underline">downward</span>).
                     </p>
                     <img src="https://my.clevelandclinic.org/-/scassets/images/org/health/articles/strabismus-eye-misalignment" alt="Strabismus types" />
-                  </div>
+                  </div>,
+                  position: "center"
               },
               {
                 content:
