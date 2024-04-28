@@ -48,7 +48,7 @@ a span:hover {
 #learnmorebutton {
   top: 1.5vh;
 }
-#straboptions > button, #eyeoptions > button {
+#switches button {
   text-decoration: none;
   border-radius: 8px;
   padding: 0.125rem 0.75rem;
@@ -60,7 +60,7 @@ a span:hover {
   gap: 2vh;
 }
 sup {
-  color: red;
+  color: #FAC7C7;
 }
 .reactour__helper {
   max-width: none !important;

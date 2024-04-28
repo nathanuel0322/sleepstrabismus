@@ -1,8 +1,16 @@
 #learnmorepage {
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
     color: white;
     min-height: 100vh;
+}
+#learnmorepage span:not(ul span) {
+    color: #FAC7C7;
+    text-decoration: underline;
+    font-weight: 500;
+    font-size: 1.25rem;
+}
+ul span {
+    font-weight: 600;
 }

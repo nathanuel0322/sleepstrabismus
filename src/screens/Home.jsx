@@ -1,36 +1,36 @@
-import { animated, useSpring } from "react-spring";
+import { animated, config, useSpring } from "react-spring";
 import Glitch from "../Glitch";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import Switch from '@mui/material/Switch';
 import Tour from "reactour";
 import { Link, Navigate } from "react-router-dom";
 import useMightyMouse from "react-hook-mighty-mouse";
+import { AuthContext } from "../App";
 
 export default function Home() {
   const [strabtype, setStrabtype] = useState("");
   const [eye, setEye] = useState("");
-  const [isTourOpen, setIsTourOpen] = useState(true);
-  const [currentpage, setCurrentPage] = useState(0);
   const [tiredness, setTiredness] = useState(0);
-  const [tourDone, setTourDone] = useState(false);
+  const { tourdone, setTourdone } = useContext(AuthContext);
+  // when coming from another route, if tourdone is true, do not show the tour
+  const [isTourOpen, setIsTourOpen] = useState(!tourdone);
+  const [mode, setMode] = useState('persistent'); // 'persistent' or 'intermittent'
+  
 
   const { left, right, top, bottom } = useSpring({
     from: { left: 0, right: 0, top: 0, bottom: 0  },
     to: {
       // left: eye === "left" && (strabtype === "Exotropic" ? -30 : 30),
       left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        (eye === 'left' && (strabtype === "Exotropic" ? -30 : strabtype === 'Esotropic' ? 30 : 0)),
+        (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)),
       right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        (eye === 'right' && (strabtype === "Exotropic" ? 30 : strabtype === "Esotropic" ? -30 : 0)),
+        (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)),
       top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-        eye === "left" && (strabtype === "Hypertropic" ? -30 : strabtype === 'Hypotropic' ? 30 : 0),
+        eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0),
       bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : 
-        eye === "right" && (strabtype === "Hypertropic" ? -30 : strabtype === 'Hypotropic' ? 30 : 0)
-      // right: eye === "right" && (strabtype === "Exotropic" ? 30 : -30),
-      // top: strabtype === "Hypertropic" ? -30 : 0,
-      // bottom: eye === "bottom" && (strabtype === "Hypertropic" ? 30 : -30)
+        eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)
     },
-    config: { duration: 2000 }
+    config: { duration: 1500 }
   });
 
   const { eyelid } = useSpring({
@@ -78,11 +78,73 @@ export default function Home() {
 
   useEffect(() => {
     // if tourdone, do not show the tour
-    console.log("Tour done: ", tourDone);
-    if (tourDone) {
+    // console.log("Tour done: ", tourdone);
+    if (tourdone) {
       setIsTourOpen(false);
     }
   }, []);
+
+  // useEffect(() => {
+  //   console.log("tiredness: ", tiredness);
+  // }, [tiredness]);
+
+  useEffect(() => {
+    if (mode === 'intermittent') {
+      const interval = setInterval(() => {
+        // const randomTime = Math.random() * (15000 - 5000) + 5000;
+        // here, move the pupil to the desired position
+
+        //   left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+        //   (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)),
+        // right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+        //   (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)),
+        // top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+        //   eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0),
+        // bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : 
+        //   eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)
+  
+        console.log("left is going to: ", (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+          (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)));
+        console.log("right is going to: ", (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+          (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)));
+        console.log("top is going to: ", (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+          eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0));
+        console.log("bottom is going to: ", (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+          eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0));
+
+        left.start({ to: { left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+          (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)) },
+          config: { duration: 2000 }
+        });
+        right.start({ to: { left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
+          (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0))},
+          config: { duration: 2000 }
+        });
+        top.start({ to: { top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+          eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0) },
+          config: { duration: 2000 }
+        });
+        bottom.start({ to: { top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
+          eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)},
+          config: { duration: 2000 }
+        });
+        console.log("moving")
+
+        setTimeout(() => {
+          console.log("resetting to 0");
+          // during the random time, the eyes will drift according to the strabtype
+          left.start({ to: { left: 0 }, config: { duration: 2000 } });
+          right.start({ to: { right: 0 }, config: { duration: 2000 } });
+          top.start({ to: { top: 0 }, config: { duration: 2000 } });
+          bottom.start({ to: { bottom: 0 }, config: { duration: 2000 } });
+        // }, randomTime);
+        }, 5000);
+      // }, 5000);
+      }, 10000);
+
+      return () => clearInterval(interval);
+    }
+  }, [bottom, eye, left, mode, right, strabtype, tiredness, top]);
 
     return (
         <div className="eyes-follow-tired min-h-screen">
@@ -111,7 +173,7 @@ export default function Home() {
             </div>
           </div>
           <div className="tiredness !mt-[10vh]">
-            <div className="header">Tiredness: {(tiredness * 50).toFixed(0)}%</div>
+            <div className="header">Sleepiness: {(tiredness * 50).toFixed(0)}%</div>
             <input
               type="range"
               min="0.0"
@@ -159,6 +221,13 @@ export default function Home() {
                 <button style={{ backgroundColor: eye === 'right' ? 'green' : 'slategray' }}
                     onClick={() => setEye("right")} className="text-lg underline">Right Eye
                 </button>
+            </div>
+            <p className="text-xl underline">Frequency</p>
+            <div id="modeoptions" className="flex flex-row gap-4 items-center text-lg">
+              <button style={{ backgroundColor: eye === "" ? 'slategray' : (mode === 'persistent' ? 'green' : 'slategray') }}
+                  onClick={() => {if (eye !== "") { setMode("persistent") }}} className="text-lg underline">Persistent</button>
+              <button style={{ backgroundColor: eye === "" ? 'slategray' : (mode === 'intermittent' ? 'green' : 'slategray') }}
+                  onClick={() => {if (eye !== "") { setMode("intermittent") }}} className="text-lg underline">Intermittent</button>
             </div>
           </div>
           <button className="text-lg underline mt-[5vh]" onClick={() => setIsTourOpen(true)}>Click here to take the tour again</button>
@@ -210,7 +279,9 @@ export default function Home() {
                   <div>
                     <h1 className="text-lg font-bold text-[darkblue]">Where does sleep fit into the equation?</h1>
                     <ol className="mt-[2vh] list-decimal gap-[2vh] flex flex-col">
-                      <li>Misalignment of the weaker eye may occur all the time or can even come and go. The latter is frequently the case when a person is&nbsp;
+                      <li>Misalignment of the weaker eye may occur all the time <span className="underline text-[#830B0B] font-extrabold">(persistent)</span> or can even come and go&nbsp;
+                        <span className="underline text-[#830B0B] font-extrabold">(intermittent)</span>.
+                        The latter is frequently the case when a person is&nbsp;
                         <span className=" font-semibold underline">tired</span> or <span className=" font-semibold underline">sleep-deprived</span>.
                       </li>
                       <li>
@@ -235,6 +306,11 @@ export default function Home() {
                 position: "top"
               },
               {
+                selector: ".sleepiness",
+                content: "Use this slider to adjust the sleepiness of the eyes. You'll notice that the more tired someone is, the more the eyes drift apart.",
+                position: "top"
+              },
+              {
                 selector: "#switches",
                 content: 
                     <div className="flex flex-col">
@@ -256,7 +332,8 @@ export default function Home() {
             getCurrentStep={current => {
               // console.log("Current step: ", current);
               if (current === 5) {
-                setTourDone(true);
+                console.log("setting tour to done");
+                setTourdone(true);
               }
             }}
           />

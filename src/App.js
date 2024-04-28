@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import useMightyMouse from "react-hook-mighty-mouse";
 import "./styles.css";
 import { Routes, Route, Navigate, BrowserRouter } from "react-router-dom";
@@ -6,7 +6,10 @@ import Home from './screens/Home';
 import LearnMore from './screens/LearnMore';
 import Improvements from "./screens/Improvements";
 
+export const AuthContext = createContext();
+
 export default function App() {
+  const [tourdone, setTourdone] = useState(false);
   // const [tiredness, setTiredness] = useState(0);
   // const [strabtype, setStrabtype] = useState("Exotropic");
   // const [eye, setEye] = useState("right");
@@ -81,12 +84,16 @@ export default function App() {
   // };
 
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/learnmore" element={<LearnMore />} />
-        <Route path="/improvements" element={<Improvements />} />
-      </Routes>
-    </BrowserRouter>
+    <AuthContext.Provider
+      value={{ tourdone, setTourdone }}
+    >
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/learnmore" element={<LearnMore />} />
+          <Route path="/improvements" element={<Improvements />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthContext.Provider>
   );
 }
