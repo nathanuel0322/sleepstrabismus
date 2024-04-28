@@ -1,0 +1,84 @@
+.eyes-follow-tired {
+  font-family: Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 80vh;
+  color: white;
+}
+
+.eyes-follow-tired .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.eyes-follow-tired .container .eyelid {
+  position: absolute;
+  width: 220px;
+  height: 100px;
+  z-index: 400;
+  top: -120px;
+  animation: blink 4.5s infinite ease-in alternate;
+  animation-delay: 1s;
+  background-color: darkblue;
+}
+
+@keyframes blink {
+  0% {
+      top: -120px;
+  }
+  95% {
+      top: -120px;
+  }
+  100% {
+      top: -50px;
+  }
+}
+
+.eyes-follow-tired .container .eyes {
+  position: absolute;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+.eyes-follow-tired .container .eyes .eye {
+  border-radius: 50%;
+  height: 90px;
+  width: 90px;
+  background-color: #f3efef;
+}
+
+.eyes-follow-tired .container .eyes .eye .pupil {
+  position: absolute;
+  background-color: #382e25;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  left: 50px;
+  top: 35px;
+}
+
+.eyes-follow-tired .tiredness {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: 150px;
+}
+
+.eyes-follow-tired .tiredness .header {
+  font-size: 23px;
+  margin-bottom: 10px;
+  font-style: italic;
+}
+
+.eyes-follow-tired .tiredness input {
+  transform: scale(1.3);
+}
