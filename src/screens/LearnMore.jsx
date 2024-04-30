@@ -38,7 +38,7 @@ export default function LearnMore() {
                         <span>How does sleep worsen Strabismus?</span>
                         <h2 className="italic font-bold text-lg">1. Nearsightedness</h2>
                         <p className="ml-[5vw]"> Sleep deprivation can be particularly harmful to young people’s who have strabismus. One study showed that
-                            12 19-year-olds who got fewer than 5 hours of sleep per night were 41% more likely to have nearsightedness
+                            kids aged 12-19 who got fewer than 5 hours of sleep per night were 41% more likely to have nearsightedness
                             than those who got more than 9 hours of sleep per night. 
                         </p>
                         <h2 className="italic font-bold text-lg">2. Dry Eyes</h2>
