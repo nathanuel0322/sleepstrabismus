@@ -15,6 +15,11 @@ export default function Home() {
   // when coming from another route, if tourdone is true, do not show the tour
   const [isTourOpen, setIsTourOpen] = useState(!tourdone);
   const [mode, setMode] = useState('persistent'); // 'persistent' or 'intermittent'
+
+  const pickType = type => {
+    setStrabtype(type);
+    if (eye === "") setEye("right");
+  };
   
 
   // In intermittent mode the weaker eye drifts out and back; in persistent mode it stays out.
@@ -34,7 +39,7 @@ export default function Home() {
 
   const { eyelid } = useSpring({
       from: { eyelid: 100 },
-      to: { eyelid: strabtype === "Hypertropic" ? 75 : 100 },
+      to: { eyelid: strabtype === "Hypertropic" && eye !== "" ? 75 : 100 },
       config: { duration: 2000 }
   });
 
@@ -55,9 +60,8 @@ export default function Home() {
       right.set(0);
       top.set(0);
       bottom.set(0);
-      setStrabtype("");
     }
-  }, [eye, left, right, top, bottom, strabtype]);
+  }, [eye, left, right, top, bottom]);
 
   const { selectedElement: lefteye } = useMightyMouse(true, "left-eye", { x: 45, y: 45 });
 
@@ -139,14 +143,14 @@ export default function Home() {
                 <p>Esotropic</p> */}
                 {/* add 4 different clickable buttons that switches the kind of strabismus */}
                 <button style={{ backgroundColor: strabtype === 'Exotropic' ? 'green' : 'slategray' }}
-                    onClick={() => setStrabtype("Exotropic")} className="text-lg underline">Exotropic
+                    onClick={() => pickType("Exotropic")} className="text-lg underline">Exotropic
                 </button>
                 <button style={{ backgroundColor: strabtype === 'Esotropic' ? 'green' : 'slategray' }}
-                    onClick={() => setStrabtype("Esotropic")} className="text-lg underline">Esotropic</button>
+                    onClick={() => pickType("Esotropic")} className="text-lg underline">Esotropic</button>
                 <button style={{ backgroundColor: strabtype === 'Hypertropic' ? 'green' : 'slategray' }}
-                    onClick={() => setStrabtype("Hypertropic")} className="text-lg underline">Hypertropic</button>
+                    onClick={() => pickType("Hypertropic")} className="text-lg underline">Hypertropic</button>
                 <button style={{ backgroundColor: strabtype === 'Hypotropic' ? 'green' : 'slategray' }}
-                    onClick={() => setStrabtype("Hypotropic")} className="text-lg underline">Hypotropic
+                    onClick={() => pickType("Hypotropic")} className="text-lg underline">Hypotropic
                 </button>
             </div>
             <p className="text-xl underline">Affected Eye</p>
@@ -172,10 +176,10 @@ export default function Home() {
             </div>
             <p className="text-xl underline">Frequency</p>
             <div id="modeoptions" className="flex flex-row gap-4 items-center text-lg">
-              <button style={{ backgroundColor: eye === "" ? 'slategray' : (mode === 'persistent' ? 'green' : 'slategray') }}
-                  onClick={() => {if (eye !== "") { setMode("persistent") }}} className="text-lg underline">Persistent</button>
-              <button style={{ backgroundColor: eye === "" ? 'slategray' : (mode === 'intermittent' ? 'green' : 'slategray') }}
-                  onClick={() => {if (eye !== "") { setMode("intermittent") }}} className="text-lg underline">Intermittent</button>
+              <button style={{ backgroundColor: mode === 'persistent' ? 'green' : 'slategray' }}
+                  onClick={() => setMode("persistent")} className="text-lg underline">Persistent</button>
+              <button style={{ backgroundColor: mode === 'intermittent' ? 'green' : 'slategray' }}
+                  onClick={() => setMode("intermittent")} className="text-lg underline">Intermittent</button>
             </div>
           </div>
           <button className="text-lg underline mt-[5vh]" onClick={() => setIsTourOpen(true)}>Click here to take the tour again</button>
