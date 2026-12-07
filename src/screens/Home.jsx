@@ -17,19 +17,18 @@ export default function Home() {
   const [mode, setMode] = useState('persistent'); // 'persistent' or 'intermittent'
   
 
+  // In intermittent mode the weaker eye drifts out and back; in persistent mode it stays out.
+  const [drifted, setDrifted] = useState(true);
+  const drift = drifted ? (tiredness / 2) * 20 + 10 : 0;
+  // Exotropia turns the eye outward and esotropia inward; hypertropia turns it up and hypotropia down.
+  const outward = { Exotropic: 1, Esotropic: -1 }[strabtype] ?? 0;
+  const down = { Hypertropic: -1, Hypotropic: 1 }[strabtype] ?? 0;
+
   const { left, right, top, bottom } = useSpring({
-    from: { left: 0, right: 0, top: 0, bottom: 0  },
-    to: {
-      // left: eye === "left" && (strabtype === "Exotropic" ? -30 : 30),
-      left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)),
-      right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)),
-      top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-        eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0),
-      bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : 
-        eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)
-    },
+    left: eye === 'left' ? -outward * drift : 0,
+    right: eye === 'right' ? outward * drift : 0,
+    top: eye === 'left' ? down * drift : 0,
+    bottom: eye === 'right' ? down * drift : 0,
     config: { duration: 1500 }
   });
 
@@ -89,62 +88,11 @@ export default function Home() {
   // }, [tiredness]);
 
   useEffect(() => {
-    if (mode === 'intermittent') {
-      const interval = setInterval(() => {
-        // const randomTime = Math.random() * (15000 - 5000) + 5000;
-        // here, move the pupil to the desired position
-
-        //   left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        //   (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)),
-        // right: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-        //   (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)),
-        // top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-        //   eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0),
-        // bottom: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 : 
-        //   eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)
-  
-        console.log("left is going to: ", (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-          (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)));
-        console.log("right is going to: ", (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-          (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0)));
-        console.log("top is going to: ", (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-          eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0));
-        console.log("bottom is going to: ", (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-          eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0));
-
-        left.start({ to: { left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-          (eye === 'left' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Esotropic' ? (((tiredness / 2) * 20) + 10) : 0)) },
-          config: { duration: 2000 }
-        });
-        right.start({ to: { left: (strabtype === "Hypertropic" || strabtype === "Hypotropic") ? 0 :
-          (eye === 'right' && (strabtype === "Exotropic" ? (((tiredness / 2) * 20) + 10) : strabtype === "Esotropic" ? (((tiredness / 2) * 20) + 10) * -1 : 0))},
-          config: { duration: 2000 }
-        });
-        top.start({ to: { top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-          eye === "left" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0) },
-          config: { duration: 2000 }
-        });
-        bottom.start({ to: { top: (strabtype === "Exotropic" || strabtype === "Esotropic") ? 0 :
-          eye === "right" && (strabtype === "Hypertropic" ? (((tiredness / 2) * 20) + 10) * -1 : strabtype === 'Hypotropic' ? (((tiredness / 2) * 20) + 10) : 0)},
-          config: { duration: 2000 }
-        });
-        console.log("moving")
-
-        setTimeout(() => {
-          console.log("resetting to 0");
-          // during the random time, the eyes will drift according to the strabtype
-          left.start({ to: { left: 0 }, config: { duration: 2000 } });
-          right.start({ to: { right: 0 }, config: { duration: 2000 } });
-          top.start({ to: { top: 0 }, config: { duration: 2000 } });
-          bottom.start({ to: { bottom: 0 }, config: { duration: 2000 } });
-        // }, randomTime);
-        }, 5000);
-      // }, 5000);
-      }, 10000);
-
-      return () => clearInterval(interval);
-    }
-  }, [bottom, eye, left, mode, right, strabtype, tiredness, top]);
+    setDrifted(true);
+    if (mode !== 'intermittent') return;
+    const interval = setInterval(() => setDrifted(d => !d), 5000);
+    return () => clearInterval(interval);
+  }, [mode]);
 
     return (
         <div className="eyes-follow-tired min-h-screen">
