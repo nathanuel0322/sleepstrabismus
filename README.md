@@ -2,6 +2,8 @@
 
 An interactive simulator that shows how being tired makes strabismus worse. I built it for the course *While You Were Sleeping*.
 
+**Try it live: https://sleep-on-strabismus.netlify.app**
+
 Strabismus is a condition in which the two eyes don't line up: one eye turns in, out, up or down while the other looks straight ahead. Too little sleep can make it worse, through things like eye strain, dry eyes and nearsightedness.
 
 ## What it does
@@ -24,3 +26,12 @@ npm start
 ```
 
 Then open http://localhost:3000.
+
+## Deploy
+
+The live site is on Netlify. To publish a new version:
+
+```bash
+npm run build
+netlify deploy --prod --dir build
+```
